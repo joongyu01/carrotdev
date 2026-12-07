@@ -1,6 +1,6 @@
 {
   "note": "시험 방법. tests의 키는 matrix.json settings의 id. params는 carrot_settings.json에서 옮긴 값(아래 source). 설정이 바뀌면 params도 다시 맞춘다.",
-  "source": "joongyu01/carrot-wip-dev 446bc385 (2026-11-23) openpilot/selfdrive/carrot_settings.json",
+  "source": "joongyu01/carrot-wip-dev 992f6a10 (2026-12-07) openpilot/selfdrive/carrot_settings.json",
   "menus": {
     "lab_kick": {"ko": "Joongyu Lab › 방향지시등 설정 › [CAN-FD·CAN] Kick — 핸들로 차선을 넘으면 깜빡이", "en": "Joongyu Lab › Turnlight Settings › [CAN-FD·CAN] Kick — blink when steering across a lane line"},
     "lab_hold": {"ko": "Joongyu Lab › 방향지시등 설정 › [CCNC] 차선변경 보류", "en": "Joongyu Lab › Turnlight Settings › [CCNC] Lane change hold"},
@@ -26,14 +26,14 @@
     "ManualTurnIndicator": {"menu": "lab_ext", "ko": "수동 턴 Turnlight (시험)", "en": "Manual turn Turnlight (test)", "min": 0, "max": 1, "def": 0},
     "ModelDesireIndicator": {"menu": "lab_ext", "ko": "모델 desire Turnlight (시험)", "en": "Model desire Turnlight (test)", "min": 0, "max": 1, "def": 0},
     "ModelPathIndicator": {"menu": "lab_ext", "ko": "모델 경로 Turnlight (시험)", "en": "Model path Turnlight (test)", "min": 0, "max": 1, "def": 0},
-    "AutoTurnControlRightLaneChange": {"menu": "lab_ext", "ko": "CANFD(후측방 BSD) 우회전 전 자동 차선변경 거리(m)", "en": "CANFD(rear BSD) Auto lane change distance before a right turn (m)", "min": 0, "max": 500, "def": 0},
-    "CanfdBlinkerControl": {"menu": "lab_spas", "ko": "CANFD(SPAS 차) 주차ECU 경유 Turnlight (시험)", "en": "CANFD(SPAS cars) Turnlight via parking ECU (test)", "min": 0, "max": 1, "def": 0},
+    "AutoTurnControlRightLaneChange": {"menu": "lab_ext", "ko": "CANFD(후측방 BSD) 우회전 전 자동 차선변경 거리(m)", "en": "CANFD(rear BSD) Auto lane change distance before a right turn (m)", "min": 0, "max": 2000, "def": 0},
+    "CanfdBlinkerControl": {"menu": "lab_spas", "ko": "CANFD(SPAS 차) 주차ECU 경유 Turnlight (시험) — 12-07 삭제", "en": "CANFD(SPAS cars) Turnlight via parking ECU (test) — removed 12-07", "min": 0, "max": 1, "def": 0},
     "BlinkerLatchedTurn": {"menu": "lab_lever", "ko": "CANFD(0x3C1) 레버로 회전/차선변경 구분 (km/h, 0=끔)", "en": "CANFD(0x3C1) Turn vs lane change by lever (km/h, 0=off)", "min": 0, "max": 80, "def": 0},
     "LaneChangeLeverWait": {"menu": "lab_lever", "ko": "CANFD(0x3C1)·Tesla 원터치 차선변경 5회 대기", "en": "CANFD(0x3C1)·Tesla One-touch lane change waits 5 flashes", "min": 0, "max": 1, "def": 0},
     "CanfdBlinkerMenuTest": {"menu": "lab_test_spas", "ko": "CANFD(HDA1·HDA2) Kick Turnlight 명령", "en": "CANFD(HDA1·HDA2) Kick Turnlight command", "min": 0, "max": 2, "def": 0},
     "CanfdBlinkerSpas2Only": {"menu": "lab_test_spas", "ko": "CANFD(HDA1·HDA2) Kick SPAS2만 송신", "en": "CANFD(HDA1·HDA2) Kick SPAS2-only send", "min": 0, "max": 4, "def": 0},
     "PalisadeBlinkerTest": {"menu": "lab_test_cgw1", "ko": "CAN(CGW1) Turnlight 상태 P단 3초", "en": "CAN(CGW1) Turnlight state, P 3 s", "min": 0, "max": 4, "def": 0},
-    "CanfdBlinkerTest": {"menu": "lab_test_spas", "ko": "CANFD(SPAS 차, 3~18은 I5 PE) SPAS Turnlight", "en": "CANFD(SPAS cars, 3-18 I5 PE) SPAS Turnlight", "min": 0, "max": 18, "def": 0},
+    "CanfdBlinkerTest": {"menu": "lab_test_spas", "ko": "CANFD(SPAS 차, 3~18은 I5 PE) SPAS Turnlight — 12-07 삭제", "en": "CANFD(SPAS cars, 3-18 I5 PE) SPAS Turnlight — removed 12-07", "min": 0, "max": 18, "def": 0},
     "BlinkerStalkTest": {"menu": "lab_test_stalk", "ko": "레버 재생·상향등 (CAN-FD 0x3C1 · CAN CGW1)", "en": "Lever replay·high beam (CAN-FD 0x3C1 · CAN CGW1)", "min": 0, "max": 6, "def": 0},
     "CanfdAprkDiag": {"menu": "lab_test_spas", "ko": "CANFD(HDA2·comma four) APRK 진단 연결", "en": "CANFD(HDA2·comma four) APRK diagnostic link", "min": 0, "max": 1, "def": 0},
     "CanfdHDA2": {"menu": "hda", "ko": "CANFD HDA2지원(0)", "en": "CANFD HDA2(0)", "min": 0, "max": 1, "def": 0},
@@ -62,7 +62,6 @@
       "set": [
         {"key": "CanfdBlinkerKick", "ko": "1", "en": "1"},
         {"key": "CanfdBlinkerKickMode", "ko": "1 (기본, 피기백)", "en": "1 (default, piggyback)"},
-        {"key": "CanfdBlinkerControl", "ko": "0 (Kick을 켜면 다음 부팅 때 자동으로 꺼짐)", "en": "0 (turned off automatically at the next boot once Kick is on)"},
         {"key": "CanfdBlinkerSpas2Only", "ko": "0 (기본). 쏘렌토 HEV만 3. 재부팅해도 남음. D단·크루즈 중 결과 없음", "en": "0 (default). Sorento HEV only: 3. Survives reboot. No result in D or with cruise on"}
       ],
       "steps": {"ko": ["P단에서 설정을 바꾸고 다음 주행을 시작합니다(송신 방식은 다음 OnRoad 시작 때 적용).", "D단으로 주행합니다.", "깜빡이를 켜지 않고 한쪽 차선으로 천천히 다가가 선을 넘기 시작합니다.", "반대쪽도 한 번 합니다."],
@@ -191,8 +190,8 @@
               "en": ["No device recorded."]}
     },
     "13": {
-      "pre": {"ko": ["CAN-FD 차, 레버 메시지 0x3C1이 8바이트인 차(EV4처럼 24바이트면 시작 안 함).", "순정 SPAS 메시지(0x165 24바이트·0x16A 32바이트)가 있어야 켜짐(코드 조건).", "주차 ECU가 응답해야 시작. HDA2 카메라 SCC + comma four 차는 20번 진단으로 먼저 확인(HDA1 차는 20번을 못 씀)."],
-              "en": ["CAN-FD car whose stalk message 0x3C1 is 8 bytes (24-byte cars such as the EV4 never start).", "Needs the stock SPAS messages (0x165 24 bytes, 0x16A 32 bytes) to turn on (code condition).", "It starts only if the parking ECU answers. On HDA2 camera-SCC cars with a comma four, check that first with test 20 (HDA1 cars cannot run 20)."]},
+      "pre": {"ko": ["12-07 브랜치에서 삭제: 이 설정은 메뉴에 없습니다. 아래는 이전 기록입니다(carrot-wip 은퇴 수용, 992f6a10).", "CAN-FD 차, 레버 메시지 0x3C1이 8바이트인 차(EV4처럼 24바이트면 시작 안 함).", "순정 SPAS 메시지(0x165 24바이트·0x16A 32바이트)가 있어야 켜짐(코드 조건).", "주차 ECU가 응답해야 시작. HDA2 카메라 SCC + comma four 차는 20번 진단으로 먼저 확인(HDA1 차는 20번을 못 씀)."],
+              "en": ["Removed from the branch on 12-07: this setting is no longer in the menu. What follows is the earlier record (carrot-wip retirement taken, 992f6a10).", "CAN-FD car whose stalk message 0x3C1 is 8 bytes (24-byte cars such as the EV4 never start).", "Needs the stock SPAS messages (0x165 24 bytes, 0x16A 32 bytes) to turn on (code condition).", "It starts only if the parking ECU answers. On HDA2 camera-SCC cars with a comma four, check that first with test 20 (HDA1 cars cannot run 20)."]},
       "set": [
         {"key": "CanfdBlinkerControl", "ko": "1 → 재부팅 (끝나면 0 → 재부팅)", "en": "1, then reboot (afterwards 0, then reboot)"}
       ],
@@ -230,13 +229,12 @@
               "en": ["No record judging the 5-flash wait."]}
     },
     "16": {
-      "pre": {"ko": ["CAN-FD 차. P단 정차에서 합니다(설정은 기어·속도와 상관없이 동작).", "2인 1조: 한 명은 차 밖에서 램프 확인.", "CanfdBlinkerControl=0 (켜져 있으면 아무것도 안 보냄 — 끄고 재부팅)."],
-              "en": ["CAN-FD car. Do it parked in P (the setting works in any gear and speed).", "Two people: one outside watching the lamps.", "CanfdBlinkerControl=0 (while on, nothing is sent; turn it off and reboot)."]},
+      "pre": {"ko": ["CAN-FD 차. P단 정차에서 합니다(설정은 기어·속도와 상관없이 동작).", "2인 1조: 한 명은 차 밖에서 램프 확인."],
+              "en": ["CAN-FD car. Do it parked in P (the setting works in any gear and speed).", "Two people: one outside watching the lamps."]},
       "set": [
         {"key": "CanfdBlinkerMenuTest", "ko": "1 (왼쪽) / 2 (오른쪽) → 끝나면 0", "en": "1 (left) / 2 (right), then 0"},
         {"key": "CanfdBlinkerKickMode", "ko": "1 (기본)", "en": "1 (default)"},
-        {"key": "CanfdBlinkerSpas2Only", "ko": "0 (기본). 쏘렌토 HEV만 3. 재부팅해도 남음. D단·크루즈 중 결과 없음", "en": "0 (default). Sorento HEV only: 3. Survives reboot. No result in D or with cruise on"},
-        {"key": "CanfdBlinkerControl", "ko": "0", "en": "0"}
+        {"key": "CanfdBlinkerSpas2Only", "ko": "0 (기본). 쏘렌토 HEV만 3. 재부팅해도 남음. D단·크루즈 중 결과 없음", "en": "0 (default). Sorento HEV only: 3. Survives reboot. No result in D or with cruise on"}
       ],
       "steps": {"ko": ["P단에서 1(왼쪽)로 바꿉니다.", "관찰자가 앞·뒤·사이드 램프를 봅니다.", "0으로 돌린 뒤 2(오른쪽)로 반복합니다.", "끝나면 꼭 0. 켜 두는 동안 주차보조·어라운드뷰가 멈출 수 있음. 재부팅(시동 껐다 켜기 포함)하면 0."],
                 "en": ["In P, set 1 (left).", "The observer watches the front, rear and side lamps.", "Set 0, then repeat with 2 (right).", "Always finish with 0. While on, parking assist and surround view may stop. A reboot (including an ignition cycle) resets it to 0."]},
@@ -259,8 +257,8 @@
               "en": ["K5 3/4 (with 0x5B6) also left the exterior lamp off (11-16). Any other signal that lights the exterior lamp on classic-CAN cars is unconfirmed."]}
     },
     "18": {
-      "pre": {"ko": ["CAN-FD SPAS 차(순정 0x165·0x16A), 0x3C1 8바이트, 주차 ECU가 응답하는 차. 3~18은 I5 PE 전용.", "기어·속도 무관(11-18부터). 첫 시험은 P단 권장. Kick은 끔.", "13번(CanfdBlinkerControl)=1 + 재부팅."],
-              "en": ["CAN-FD SPAS car (stock 0x165 and 0x16A), 8-byte 0x3C1, parking ECU that answers. Values 3-18 are I5 PE only.", "Any gear or speed (since 11-18). Do the first try in P. Kick off.", "Setting 13 (CanfdBlinkerControl)=1 and a reboot."]},
+      "pre": {"ko": ["12-07 브랜치에서 삭제: 이 설정은 메뉴에 없습니다. 아래는 이전 기록입니다(carrot-wip 은퇴 수용, 992f6a10).", "CAN-FD SPAS 차(순정 0x165·0x16A), 0x3C1 8바이트, 주차 ECU가 응답하는 차. 3~18은 I5 PE 전용.", "기어·속도 무관(11-18부터). 첫 시험은 P단 권장. Kick은 끔.", "13번(CanfdBlinkerControl)=1 + 재부팅."],
+              "en": ["Removed from the branch on 12-07: this setting is no longer in the menu. What follows is the earlier record (carrot-wip retirement taken, 992f6a10).", "CAN-FD SPAS car (stock 0x165 and 0x16A), 8-byte 0x3C1, parking ECU that answers. Values 3-18 are I5 PE only.", "Any gear or speed (since 11-18). Do the first try in P. Kick off.", "Setting 13 (CanfdBlinkerControl)=1 and a reboot."]},
       "set": [
         {"key": "CanfdBlinkerControl", "ko": "1 → 재부팅", "en": "1, then reboot"},
         {"key": "CanfdBlinkerTest", "ko": "1 (왼쪽) / 2 (오른쪽) → 0", "en": "1 (left) / 2 (right), then 0"}

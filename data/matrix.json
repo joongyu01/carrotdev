@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-23",
+  "updated": "2026-12-07",
   "note": "cells: {차 id: [상태, 한국어 근거, English evidence]}. 상태 ok ✅ · should △ · no ❌ · unk ? · na –. 근거가 빈 문자열이면 상태 기본 문구를 쓴다. label이 있으면 기호 대신 그 글자를 보여 준다. paths[].short는 cars.html 칩 이름, guide는 cars.html 차종 카드(verdict ok·partial·no·unk, ko/en: line·how·hazard·caution·next).",
   "cars": [
     {"id": "i5pe", "ko": "아이오닉5 PE", "en": "I5 PE", "bus": "CAN-FD", "hda": "HDA2"},
@@ -103,7 +103,7 @@
     {
       "id": "aprk", "test": "20", "related": ["13", "18"],
       "name": {"ko": "주차ECU(APRK) 경유 SPAS", "en": "SPAS via the parking ECU (APRK)"}, "plat": "CAN-FD", "short": {"ko": "주차 ECU", "en": "Parking ECU"},
-      "uses": {"ko": "13 SPAS 사용 · 18 SPAS 시험 · 20 진단", "en": "13 SPAS use · 18 SPAS test · 20 diagnostic"},
+      "uses": {"ko": "20 진단 (13 SPAS 사용·18 SPAS 시험은 12-07 삭제)", "en": "20 diagnostic (13 SPAS use and 18 SPAS test removed 12-07)"},
       "how": {"ko": "carrot-wip(주인) 방식입니다. 주차 ECU에 진단 요청(0x7B1)을 보내 멈추게 한 뒤 comma가 SPAS 메시지를 대신 보냅니다. 주차 ECU가 응답하고 순정 SPAS 메시지(0x165·0x16A)가 있어야 켜집니다. 응답한 차는 쏘렌토 HEV 하나(11-19)인데, 순정 0x16A가 없어 이 경로가 켜지지 않습니다(코드 조건, 미시험). 20번 진단은 응답 여부만 보고 램프는 켜지 않으며, HDA2 카메라 SCC + comma four에서만 돕니다.",
               "en": "The carrot-wip (owner) method. comma asks the parking ECU to pause with a diagnostic request (0x7B1), then sends the SPAS messages itself. It needs a parking ECU that answers and the stock SPAS messages (0x165, 0x16A). Only the Sorento HEV has answered (11-19), and it has no stock 0x16A, so this path does not turn on there (code condition, untested). Setting 20 only checks for the answer and lights nothing; it runs only on HDA2 camera-SCC cars with a comma four."},
       "cells": {
@@ -270,7 +270,7 @@
       "k5": ["no", "CAN-FD(후측방 BSD) 전용 설정", "CAN-FD (rear BSD) only"],
       "dh": ["no", "CAN-FD(후측방 BSD) 전용 설정", "CAN-FD (rear BSD) only"]
     }},
-    {"id": "13", "keys": ["CanfdBlinkerControl"], "name": {"ko": "SPAS 사용", "en": "SPAS use"}, "cells": {
+    {"id": "13", "keys": ["CanfdBlinkerControl"], "name": {"ko": "SPAS 사용 (12-07 삭제)", "en": "SPAS use (removed 12-07)"}, "cells": {
       "i5pe": ["no", "주차 ECU 0x7B1 요청 111회, 응답 0", "111 requests to the parking ECU (0x7B1), 0 answers"],
       "ioniq9": ["no", "주차 ECU 응답 0(10-28)", "0 answers from the parking ECU (10-28)"],
       "gn7": ["no", "0x7B1 12회, 응답 0", "12 requests, 0 answers"],
@@ -340,7 +340,7 @@
       "k5": ["no", "계기판·BVM만 반응, 외부 램프 안 켜짐(11-14). 0x5B6 함께(3/4)도 안 켜짐(11-16)", "Only cluster and BVM react, exterior lamp off (11-14). 3/4 with 0x5B6 also off (11-16)"],
       "dh": ["no", "계기판만 반응, 앞 램프 안 켜짐", "Only the cluster reacts, front lamp off"]
     }},
-    {"id": "18", "keys": ["CanfdBlinkerTest"], "name": {"ko": "SPAS 시험", "en": "SPAS test"}, "cells": {
+    {"id": "18", "keys": ["CanfdBlinkerTest"], "name": {"ko": "SPAS 시험 (12-07 삭제)", "en": "SPAS test (removed 12-07)"}, "cells": {
       "i5pe": ["unk", "", ""],
       "ioniq9": ["no", "주차 ECU 무응답이라 시작 조건 불충족", "Parking ECU does not answer, so it never starts"],
       "gn7": ["no", "주차 ECU 무응답이라 시작 조건 불충족", "Parking ECU does not answer, so it never starts"],
@@ -467,16 +467,16 @@
       "verdict": "partial",
       "ko": {
         "line": "P단 시험에서 좌·우가 켜졌습니다. 주행 Kick 기록은 아직 없습니다.",
-        "how": ["CanfdBlinkerControl = 0", "CanfdBlinkerKick = 1", "CanfdBlinkerKickMode = 1"],
+        "how": ["CanfdBlinkerKick = 1", "CanfdBlinkerKickMode = 1"],
         "hazard": "결과 없음. 이 차의 0x1EA 기록이 없습니다.",
-        "caution": "CanfdBlinkerControl = 1이면 Kick이 막힙니다(바꾼 뒤 다시 시동). 레버 기능(14·15·19)은 이 차에서 안 됩니다.",
+        "caution": "레버 기능(14·15·19)은 이 차에서 안 됩니다.",
         "next": "다시 시동한 뒤 P단 CanfdBlinkerMenuTest 1·2(모드 1), 그다음 주행 Kick."
       },
       "en": {
         "line": "The parked test lit left and right. There is no driving Kick record yet.",
-        "how": ["CanfdBlinkerControl = 0", "CanfdBlinkerKick = 1", "CanfdBlinkerKickMode = 1"],
+        "how": ["CanfdBlinkerKick = 1", "CanfdBlinkerKickMode = 1"],
         "hazard": "No result. There is no record of 0x1EA on this car.",
-        "caution": "CanfdBlinkerControl = 1 blocks Kick (restart after changing it). Lever features (14, 15, 19) do not work on this car.",
+        "caution": "Lever features (14, 15, 19) do not work on this car.",
         "next": "After a restart, parked CanfdBlinkerMenuTest 1 and 2 (mode 1), then a driving Kick."
       }
     },
